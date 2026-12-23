@@ -60,6 +60,10 @@ struct SettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    Text("After the Mac wakes, the app waits a few seconds for the network to settle and then reconnects on its own. If macOS still asks after sleep or a restart even though it is enabled, this is a known macOS bug: turn MacDroid TV off and back on in Local Network, then relaunch the app.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Button("Open Privacy & Security Settings") {
                         openLocalNetworkSettings()
                     }

@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 import TVRemoteKit
@@ -61,6 +62,8 @@ final class AppModel {
     /// its Local Network permission alert on that first use.
     @ObservationIgnored private(set) var hasPrimedLocalNetwork = false
     @ObservationIgnored private var updatePollTask: Task<Void, Never>?
+    @ObservationIgnored private var sleepWakeObservers: [NSObjectProtocol] = []
+    @ObservationIgnored private var wakeResumeTask: Task<Void, Never>?
 
     init(store: SharedStore = .shared) {
         self.store = store
@@ -84,6 +87,7 @@ final class AppModel {
                 self?.discovered = devices
             }
         }
+        observeSleep()
 
         // Widget buttons hand their key presses to this process through the
         // shared container so taps use the live connection instead of paying
@@ -153,6 +157,10 @@ final class AppModel {
         commandTask?.cancel()
         powerPollTask?.cancel()
         updatePollTask?.cancel()
+        wakeResumeTask?.cancel()
+        for observer in sleepWakeObservers {
+            NSWorkspace.shared.notificationCenter.removeObserver(observer)
+        }
     }
 
     /// Daily update check. The hourly loop only checks whether 24 hours have
@@ -348,12 +356,68 @@ final class AppModel {
 
     // MARK: - Connection
 
+    /// Sleep drops the TV socket, and on some macOS versions the local
+    /// network grant is forgotten across sleep. Stop polling, discovery and
+    /// the live connection; after wake we wait for the network to settle and
+    /// reconnect on our own so the panel and widget stay live.
+    private func observeSleep() {
+        let center = NSWorkspace.shared.notificationCenter
+        let sleep = center.addObserver(
+            forName: NSWorkspace.willSleepNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.suspendForSleep()
+            }
+        }
+        let wake = center.addObserver(
+            forName: NSWorkspace.didWakeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.resumeAfterWake()
+            }
+        }
+        sleepWakeObservers = [sleep, wake]
+    }
+
+    private func suspendForSleep() {
+        wakeResumeTask?.cancel()
+        wakeResumeTask = nil
+        hasPrimedLocalNetwork = false
+        discovery.stop()
+        let existing = connection
+        connection = nil
+        connectionDeviceID = nil
+        status = .idle
+        lastError = nil
+        if let existing {
+            Task { await existing.disconnect() }
+        }
+    }
+
+    /// Wake drops every socket and macOS can briefly report the local network
+    /// as unavailable. Wait for the network to settle, then reconnect on our
+    /// own so the panel and widget stay live without the user opening the app.
+    private func resumeAfterWake() {
+        wakeResumeTask?.cancel()
+        wakeResumeTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 10_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.primeLocalNetworkAccess()
+        }
+    }
+
     /// Starts Bonjour discovery, which is the app's first local network use.
-    /// Called when the app becomes active (the panel, Settings, or the pairing
-    /// sheet opens) so macOS shows its permission alert at a predictable
-    /// moment instead of at login or when the TV wakes in the background.
+    /// Called when the user opens the panel, Settings, or pairing, so macOS
+    /// shows its permission alert at a predictable moment instead of at login
+    /// or after the Mac wakes in the background.
     func primeLocalNetworkAccess(connect: Bool = true) {
         guard !hasPrimedLocalNetwork else { return }
+        wakeResumeTask?.cancel()
+        wakeResumeTask = nil
         hasPrimedLocalNetwork = true
         discovery.start()
         guard connect else { return }

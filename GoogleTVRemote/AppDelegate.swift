@@ -25,13 +25,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setupStatusItem()
     }
 
-    /// The first activation is when macOS should ask for Local Network access:
-    /// the user has deliberately opened the remote rather than the app quietly
-    /// touching the LAN at login.
-    func applicationDidBecomeActive(_ notification: Notification) {
-        AppModel.shared?.primeLocalNetworkAccess()
-    }
-
     /// SwiftUI's MenuBarExtra proved unreliable on cold launch, so the status
     /// item is owned directly. The popover hosts the same remote panel.
     private func setupStatusItem() {

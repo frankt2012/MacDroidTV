@@ -129,6 +129,13 @@ dismissed instead of answered, it also returns on the next connection. Enable
 **MacDroid TV** under **System Settings → Privacy & Security → Local Network**,
 or use the **Open Privacy & Security Settings** button in the app's Settings.
 
+The app stops polling and discovery when the Mac sleeps, then waits about ten
+seconds after wake for the network to settle before reconnecting on its own.
+That avoids touching the LAN during the wake transition while keeping the panel
+and widget live. Sleep-related re-prompts are a known macOS bug: if the alert
+returns even though the toggle is on, switch **MacDroid TV** off and back on in
+Local Network and relaunch the app.
+
 ## Wake-on-LAN and networked standby
 
 The power button can only turn on a TV that stays reachable on the network while it is off. Many TVs drop off Wi-Fi/Ethernet in standby unless a quick-start or networked-standby option is enabled. The app's **Devices → How to keep the TV reachable in standby…** guide covers this in-app.
