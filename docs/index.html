@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDroid TV — Native Google TV remote &amp; widget for macOS</title>
+  <meta name="description" content="MacDroid TV is a native macOS menu bar remote and interactive desktop widget for Google TV and Android TV. Keyboard input, synced volume, wake-from-standby, multiple TVs, and direct TLS + protobuf protocol support.">
+  <meta name="theme-color" content="#06080f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MacDroid TV">
+  <meta property="og:title" content="MacDroid TV — Native Google TV remote &amp; widget for macOS">
+  <meta property="og:description" content="A native menu bar remote and interactive desktop widget for Google TV and Android TV. Keyboard input, synced volume, wake-from-standby, and multiple TVs.">
+  <meta property="og:url" content="https://frankt2012.github.io/MacDroidTV/">
+  <meta property="og:image" content="https://frankt2012.github.io/MacDroidTV/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MacDroid TV — Native Google TV remote &amp; widget for macOS">
+  <meta name="twitter:description" content="A native menu bar remote and interactive desktop widget for Google TV and Android TV.">
+  <meta name="twitter:image" content="https://frankt2012.github.io/MacDroidTV/assets/og.png">
+  <link rel="canonical" href="https://frankt2012.github.io/MacDroidTV/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="MacDroid TV home">
+        <img src="assets/appicon.png" width="34" height="34" alt="">
+        <span>MacDroid TV</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#wake">Wake guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="https://github.com/frankt2012/MacDroidTV" target="_blank" rel="noopener" aria-label="MacDroid TV on GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a class="btn btn-small btn-primary" href="https://github.com/frankt2012/MacDroidTV/releases/latest" data-download>Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pills">
+            <span class="pill pill-green">macOS 14+</span>
+            <span class="pill">Native SwiftUI</span>
+            <span class="pill pill-ai" title="Built with substantial AI assistance">AI-built</span>
+          </div>
+          <h1>Control your Google TV <span class="grad">from your Mac.</span></h1>
+          <p class="lead">
+            MacDroid TV is a native menu bar remote and interactive desktop widget for
+            Google TV and Android TV — with a real keyboard, synced volume, wake-from-standby,
+            multiple TVs, and no Python or ADB.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary btn-large" href="https://github.com/frankt2012/MacDroidTV/releases/latest" data-download>
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download for macOS
+            </a>
+            <a class="btn btn-ghost btn-large" href="https://github.com/frankt2012/MacDroidTV" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+
+          <div class="version-row">
+            <span class="dot"></span>
+            <span>Latest release <strong data-version>v1.2.5</strong></span>
+            <span class="sep">·</span>
+            <a href="https://github.com/frankt2012/MacDroidTV/releases" target="_blank" rel="noopener">All releases</a>
+            <span class="sep">·</span>
+            <span>MIT licensed</span>
+          </div>
+
+          <div class="brew-box">
+            <div class="brew-label">Install with Homebrew</div>
+            <div class="code-row">
+              <code id="brew-cmd">brew install --cask frankt2012/macdroidtv/macdroidtv</code>
+              <button class="copy-btn" type="button" data-copy="#brew-cmd" aria-label="Copy Homebrew command">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="fine-print">
+            Free and open source. Requires macOS 14 Sonoma or later. This build is not notarized —
+            on first launch, right-click <strong>MacDroid TV</strong> → <strong>Open</strong>.
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-green"></div>
+          <div class="orb orb-blue"></div>
+          <figure class="shot shot-widget">
+            <img src="screenshots/widget.png" alt="" loading="eager">
+          </figure>
+          <figure class="shot shot-panel">
+            <img src="screenshots/panel.png" alt="" loading="eager">
+          </figure>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="trust-strip" aria-label="Highlights">
+          <li><strong>TLS + protobuf</strong><span>Direct Google TV Remote v2 implementation</span></li>
+          <li><strong>No Python or ADB</strong><span>One self-contained native app</span></li>
+          <li><strong>App + widget</strong><span>Shared pairing and live state</span></li>
+          <li><strong>Multiple TVs</strong><span>Switch TVs; choose one per widget</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Everything you need</span>
+          <h2>A full remote that feels at home on the Mac.</h2>
+          <p>Pair once, then control your TV from the menu bar or from a widget on your desktop.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card reveal">
+            <div class="card-icon icon-green">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Full remote</h3>
+            <p>D-pad, OK, back, home, menu, TV, settings, volume, mute, power, and media transport keys — all in the menu bar popover.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M9.5 14h.01M13 14h.01M16.5 14h.01M8 17.5h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Type with your Mac keyboard</h3>
+            <p>Type directly into TV search and text fields. <strong>TV keyboard</strong> works with the system IME; <strong>Back first</strong> handles apps that keep their own on-screen keyboard open.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-purple">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 13.5v7M13.5 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Interactive desktop widgets</h3>
+            <p>Small and medium widgets with a working D-pad, volume, mute, power, and live power/volume status. Each widget can control a different paired TV.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Volume that stays in sync</h3>
+            <p>Sync the Mac's volume to the TV and keep it across power cycles — even when you turn the TV on with its own remote. TVs that don't report a scale get a clearly labelled estimate.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-red">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Wake from standby</h3>
+            <p>Power on a networked-standby TV with Wake-on-LAN, with the power key as a fallback. A built-in guide covers common TV brands and setting names.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-green">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Auto-refresh while the TV is off</h3>
+            <p>The app polls a TV it believes is off, so turning it on with its own remote updates the app and widget automatically — no manual refresh.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-purple">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="14" width="8" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Quick app buttons</h3>
+            <p>Launch streaming apps with real logos, reorder them, or add custom app links. Custom shortcuts get high-contrast tiles so they stay readable on any wallpaper.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Multiple TVs</h3>
+            <p>Pair several Google TV / Android TV devices, switch between them from a pull-down menu, and point each desktop widget at a different TV.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-green">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/></svg>
+            </div>
+            <h3>Local-network friendly</h3>
+            <p>Clear Local Network permission guidance, a shortcut straight to Privacy &amp; Security settings, and quiet handling of sleep/wake network transitions.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-purple">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Daily update checks</h3>
+            <p>Checks GitHub releases once a day and shows a Download button when a newer version exists. You stay in control of what gets installed.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-red">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Menu bar status dot</h3>
+            <p>An optional green/red dot shows whether the TV is on or off. Launch at login, or hide the menu bar item entirely for a widget-only setup.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon icon-green">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 4.5 6v5.5c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Local, private, direct</h3>
+            <p>Commands go straight from your Mac to the TV on your local network. No cloud account, no ADB, no Python, no third-party service in the middle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Look and feel</span>
+          <h2>Native macOS, from top to bottom.</h2>
+          <p>Click any screenshot to view it larger.</p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot-card reveal">
+            <button class="shot-btn" type="button" data-lightbox="panel">
+              <img src="screenshots/panel.png" alt="MacDroid TV menu bar popover with D-pad, volume controls, media keys, keyboard button, and quick app shortcuts." loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Menu bar remote</strong>
+              <span>D-pad, volume, media keys, keyboard button, and quick apps in one popover.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card shot-card-wide reveal">
+            <button class="shot-btn" type="button" data-lightbox="widget">
+              <img src="screenshots/widget.png" alt="MacDroid TV interactive desktop widget with D-pad, volume, playback controls, and quick app buttons." loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Interactive desktop widget</strong>
+              <span>A real remote on your desktop — D-pad, volume, playback, and live TV status.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal">
+            <button class="shot-btn" type="button" data-lightbox="settings">
+              <img src="screenshots/settings.png" alt="MacDroid TV settings window showing menu bar options, launch at login, and Local Network guidance." loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Settings</strong>
+              <span>Menu bar options, launch at login, quick apps, updates, and Local Network help.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Get started</span>
+          <h2>Install in under a minute.</h2>
+          <p>Use Homebrew, or download the DMG and drag the app to Applications.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card reveal">
+            <div class="install-badge">Recommended</div>
+            <h3>Homebrew</h3>
+            <div class="code-row code-row-stack">
+              <code id="brew-cmd-2">brew tap frankt2012/macdroidtv
+brew install --cask macdroidtv</code>
+              <button class="copy-btn" type="button" data-copy="#brew-cmd-2" aria-label="Copy Homebrew commands">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <p class="muted">The cask lives in a custom tap: <a href="https://github.com/frankt2012/homebrew-macdroidtv" target="_blank" rel="noopener">frankt2012/homebrew-macdroidtv</a>.</p>
+          </div>
+
+          <div class="install-card reveal">
+            <div class="install-badge install-badge-alt">Direct download</div>
+            <h3>Manual DMG</h3>
+            <ol class="steps">
+              <li>Download <a href="https://github.com/frankt2012/MacDroidTV/releases/latest" data-download><strong data-dmg-name>MacDroidTV-1.2.5.dmg</strong></a>.</li>
+              <li>Open the DMG and drag <strong>MacDroid TV</strong> to Applications.</li>
+              <li>On first launch, right-click the app and choose <strong>Open</strong> (the build is signed for development and not notarized).</li>
+              <li>Allow Local Network access when macOS asks, then pair your TV using the code shown on screen.</li>
+            </ol>
+            <a class="btn btn-primary" href="https://github.com/frankt2012/MacDroidTV/releases/latest" data-download>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download latest release
+            </a>
+          </div>
+        </div>
+
+        <div class="requirements reveal">
+          <h3>Requirements</h3>
+          <ul>
+            <li><strong>Mac:</strong> macOS 14 Sonoma or later.</li>
+            <li><strong>TV:</strong> Google TV or Android TV with the Android TV Remote Service enabled (enabled by default on most modern sets).</li>
+            <li><strong>Network:</strong> Mac and TV on the same local network. A DHCP reservation for the TV is recommended.</li>
+            <li><strong>Pairing:</strong> The TV shows a six-character code; enter it in the app once per TV.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAKE GUIDE -->
+    <section class="section section-alt" id="wake">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Power on from standby</span>
+          <h2>How to keep your TV reachable while it's off.</h2>
+          <p>The power button can wake a TV that stays on the network in standby. Many TVs drop off Wi‑Fi or Ethernet unless a quick-start or network-standby option is enabled.</p>
+        </div>
+
+        <div class="accordion reveal">
+          <details open>
+            <summary>Typical setting names by brand <span class="chev">⌄</span></summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Brand</th><th>Setting</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>TCL Google TV</strong></td><td>Settings → System → Power and energy → <strong>Quick start</strong> (On). If present, also Settings → Network &amp; Internet → <strong>Network Standby</strong>.</td></tr>
+                  <tr><td><strong>Sony Bravia</strong></td><td>Settings → Network &amp; Internet → <strong>Remote start</strong> → On (Networked Standby) or On (powered by apps). Some 2020 models also need Home Network → IP control → <strong>Simple IP control</strong>.</td></tr>
+                  <tr><td><strong>Hisense Google TV</strong></td><td>Settings → System → Power &amp; Energy → <strong>Fast Power On</strong> or <strong>Quick Start</strong> (On), plus <strong>Network Standby</strong> if present.</td></tr>
+                  <tr><td><strong>Philips</strong></td><td>Settings → Network → <strong>Wake on LAN</strong> / <strong>WoWLAN</strong> (On). Some models only support WoWLAN over Wi‑Fi.</td></tr>
+                  <tr><td><strong>Sharp Android TV</strong></td><td>Settings → Device Preferences → <strong>Quick Start</strong> (On), plus <strong>Network Standby</strong> if present.</td></tr>
+                  <tr><td><strong>Xiaomi / Mi Box</strong></td><td>Settings → Device Preferences / System → Power → <strong>Wake on LAN</strong> or <strong>Networked standby</strong> (On).</td></tr>
+                  <tr><td><strong>NVIDIA Shield</strong></td><td>Settings → Device Preferences → Power → <strong>Wake on LAN</strong> (On), or Developer options → <strong>Stay awake</strong>.</td></tr>
+                  <tr><td><strong>Chromecast / Google TV Streamer</strong></td><td>Settings → System → Power → <strong>Fast boot</strong> / <strong>Always on</strong> if available; use the supplied power adapter.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details>
+            <summary>Tips for reliable wake <span class="chev">⌄</span></summary>
+            <ul class="tips">
+              <li>Ethernet is more reliable than Wi‑Fi for standby networking.</li>
+              <li>Give the TV a DHCP reservation so its address does not change.</li>
+              <li>Add the TV's Wake-on-LAN MAC in the app's Devices window.</li>
+              <li>Some TVs still leave the network in standby; those can only be switched on with their own remote.</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>How MacDroid TV wakes the TV <span class="chev">⌄</span></summary>
+            <p class="details-copy">The power button sends a Wake-on-LAN magic packet and waits for the TV to announce itself. If it does, no power key is sent — that key would toggle the TV straight back into standby. When Wake-on-LAN is unavailable or does not work, the power key itself is used to wake the TV.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Good to know</span>
+          <h2>Questions &amp; honest limitations.</h2>
+        </div>
+
+        <div class="accordion faq reveal">
+          <details>
+            <summary>Is MacDroid TV free? <span class="chev">⌄</span></summary>
+            <p class="details-copy">Yes. It is open source under the MIT license. The source, issues, and releases live on <a href="https://github.com/frankt2012/MacDroidTV" target="_blank" rel="noopener">GitHub</a>.</p>
+          </details>
+          <details>
+            <summary>Why does macOS ask for Local Network access? <span class="chev">⌄</span></summary>
+            <p class="details-copy">macOS asks the first time an app talks to devices on your local network. Allow it. If it was denied, enable <strong>MacDroid TV</strong> in System Settings → Privacy &amp; Security → Local Network. The widget runs separately and asks once the first time you use its buttons. If macOS re-asks after sleep or a restart even though the toggle is on, switch the toggle off and back on and relaunch the app — that is a known macOS bug.</p>
+          </details>
+          <details>
+            <summary>Why do I get a Gatekeeper warning? <span class="chev">⌄</span></summary>
+            <p class="details-copy">The published builds are signed for local development and are <strong>not notarized</strong>. On first launch, right-click the app and choose <strong>Open</strong>. A Developer ID–signed and notarized build is required for frictionless distribution to other Macs.</p>
+          </details>
+          <details>
+            <summary>Why does volume show ≈ and “estimated”? <span class="chev">⌄</span></summary>
+            <p class="details-copy">Some TVs do not report their volume over this protocol. The app ignores a 0/0 report and keeps a local estimate that moves with the volume keys, labelled <strong>≈</strong> and <strong>estimated</strong>. TVs that report a real scale show the exact level instead.</p>
+          </details>
+          <details>
+            <summary>Does it need Python, ADB, or a cloud account? <span class="chev">⌄</span></summary>
+            <p class="details-copy">No. MacDroid TV implements the Google TV Remote protocol v2 directly in Swift using TLS and protobuf. Pairing and commands happen locally between your Mac and your TV.</p>
+          </details>
+          <details>
+            <summary>Is it really AI-built? <span class="chev">⌄</span></summary>
+            <p class="details-copy">Yes, and that is disclosed openly. The code, UI, tests, and documentation were produced with substantial AI assistance — DeepSeek V4.1 Flash running in OpenCode. Review the code before relying on it for anything sensitive.</p>
+          </details>
+          <details>
+            <summary>Can I control more than one TV? <span class="chev">⌄</span></summary>
+            <p class="details-copy">Yes. Pair multiple TVs, switch the active TV from the panel, and configure each desktop widget to control a different TV. Pairing data is shared between the app and widget through a macOS App Group container.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI DISCLOSURE -->
+    <section class="section disclosure-section">
+      <div class="container">
+        <div class="disclosure reveal">
+          <div class="disclosure-icon">
+            <img src="assets/appicon.png" width="52" height="52" alt="">
+          </div>
+          <div>
+            <h2>An openly AI-built project</h2>
+            <p>
+              MacDroid TV is developed with substantial AI assistance. The code, UI, tests, and
+              documentation were produced with <strong>DeepSeek V4.1 Flash</strong> running in
+              <strong>OpenCode</strong>. The source is public under the MIT license — review it before
+              relying on it for anything sensitive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="MacDroid TV home">
+          <img src="assets/appicon.png" width="32" height="32" alt="">
+          <span>MacDroid TV</span>
+        </a>
+        <p>A native menu bar remote and desktop widget for Google TV and Android TV.</p>
+        <p class="fine-print">Not affiliated with Google. Google TV and Android TV are trademarks of Google LLC.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Project</h4>
+        <a href="https://github.com/frankt2012/MacDroidTV" target="_blank" rel="noopener">Source on GitHub</a>
+        <a href="https://github.com/frankt2012/MacDroidTV/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/frankt2012/MacDroidTV/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/frankt2012/MacDroidTV/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+      <div class="footer-links">
+        <h4>Install</h4>
+        <a href="https://github.com/frankt2012/MacDroidTV/releases/latest" data-download>Download DMG</a>
+        <a href="https://github.com/frankt2012/homebrew-macdroidtv" target="_blank" rel="noopener">Homebrew tap</a>
+        <a href="https://github.com/frankt2012/MacDroidTV/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Frank Triolo. MIT licensed.</span>
+      <span>Built with AI assistance — openly disclosed.</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close preview">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>
